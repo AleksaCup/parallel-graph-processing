@@ -1,0 +1,43 @@
+mod graph;
+mod sequential;
+mod parallel;
+
+use std::sync::Arc;
+use std::collections::HashSet;
+
+use graph::Graph;
+use sequential::bfs_seq::bfs;
+use sequential::dfs_seq::dfs;
+use parallel::bfs_par::bfs_parallel;
+use parallel::dfs_par::dfs_parallel;
+
+fn main() {
+    let mut g = Graph::new();
+
+    g.add_edge(0, 1);
+    g.add_edge(1, 2);
+    g.add_edge(3, 4);
+    g.add_edge(4, 5);
+
+    let graph = Arc::new(g);
+
+    //bfs
+    let bfs_seq_res = bfs(&graph, 0);
+    let bfs_par_res = bfs_parallel(Arc::clone(&graph), 0, 4);
+
+    println!("BFS seq: {}", bfs_seq_res.len());
+    println!("BFS par: {}", bfs_par_res.len());
+
+    //dfs
+    let start_nodes = vec![0, 3];
+
+    let mut dfs_seq_res = HashSet::new();
+    for s in &start_nodes {
+        dfs_seq_res.extend(dfs(&graph, *s));
+    }
+
+    let dfs_par_res = dfs_parallel(Arc::clone(&graph), start_nodes, 4);
+
+    println!("DFS seq: {}", dfs_seq_res.len());
+    println!("DFS par: {}", dfs_par_res.len());
+}
