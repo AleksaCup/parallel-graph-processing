@@ -1,0 +1,311 @@
+language,scaling,algorithm,version,cores,run,time,avg_time,std_dev,nodes,degree,starts
+rust,weak,bfs,sequential,1,1,0.002341834,0,0,20000, 6,25
+rust,weak,bfs,sequential,1,2,0.002483667,0,0,20000, 6,25
+rust,weak,bfs,sequential,1,3,0.002414500,0,0,20000, 6,25
+rust,weak,bfs,sequential,1,4,0.002493292,0,0,20000, 6,25
+rust,weak,bfs,sequential,1,5,0.002357625,0,0,20000, 6,25
+rust,weak,bfs,sequential,1,6,0.002259125,0,0,20000, 6,25
+rust,weak,bfs,sequential,1,7,0.002661500,0,0,20000, 6,25
+rust,weak,bfs,sequential,1,8,0.002301875,0,0,20000, 6,25
+rust,weak,bfs,sequential,1,9,0.002286708,0,0,20000, 6,25
+rust,weak,bfs,sequential,1,10,0.002379167,0,0,20000, 6,25
+rust,weak,bfs,sequential,1,11,0.002585791,0,0,20000, 6,25
+rust,weak,bfs,sequential,1,12,0.002752958,0,0,20000, 6,25
+rust,weak,bfs,sequential,1,13,0.002501375,0,0,20000, 6,25
+rust,weak,bfs,sequential,1,14,0.002584458,0,0,20000, 6,25
+rust,weak,bfs,sequential,1,15,0.002443708,0,0,20000, 6,25
+rust,weak,bfs,sequential,1,16,0.002307917,0,0,20000, 6,25
+rust,weak,bfs,sequential,1,17,0.002441833,0,0,20000, 6,25
+rust,weak,bfs,sequential,1,18,0.002243125,0,0,20000, 6,25
+rust,weak,bfs,sequential,1,19,0.002345375,0,0,20000, 6,25
+rust,weak,bfs,sequential,1,20,0.002365500,0,0,20000, 6,25
+rust,weak,bfs,sequential,1,21,0.002477375,0,0,20000, 6,25
+rust,weak,bfs,sequential,1,22,0.002301083,0,0,20000, 6,25
+rust,weak,bfs,sequential,1,23,0.002323250,0,0,20000, 6,25
+rust,weak,bfs,sequential,1,24,0.002729750,0,0,20000, 6,25
+rust,weak,bfs,sequential,1,25,0.002418542,0,0,20000, 6,25
+rust,weak,bfs,sequential,1,26,0.002369292,0,0,20000, 6,25
+rust,weak,bfs,sequential,1,27,0.002379791,0,0,20000, 6,25
+rust,weak,bfs,sequential,1,28,0.002449666,0,0,20000, 6,25
+rust,weak,bfs,sequential,1,29,0.002339584,0,0,20000, 6,25
+rust,weak,bfs,sequential,1,30,0.002246833,0,0,20000, 6,25
+rust,weak,bfs,sequential,1,summary,0,0.002419550,0.000134772,20000
+rust,weak,dfs,sequential,1,1,0.076144833,0,0,20000, 6,25
+rust,weak,dfs,sequential,1,2,0.077384334,0,0,20000, 6,25
+rust,weak,dfs,sequential,1,3,0.075832833,0,0,20000, 6,25
+rust,weak,dfs,sequential,1,4,0.075981584,0,0,20000, 6,25
+rust,weak,dfs,sequential,1,5,0.079941958,0,0,20000, 6,25
+rust,weak,dfs,sequential,1,6,0.081471958,0,0,20000, 6,25
+rust,weak,dfs,sequential,1,7,0.083918833,0,0,20000, 6,25
+rust,weak,dfs,sequential,1,8,0.106701459,0,0,20000, 6,25
+rust,weak,dfs,sequential,1,9,0.075588542,0,0,20000, 6,25
+rust,weak,dfs,sequential,1,10,0.074497958,0,0,20000, 6,25
+rust,weak,dfs,sequential,1,11,0.074982750,0,0,20000, 6,25
+rust,weak,dfs,sequential,1,12,0.074608875,0,0,20000, 6,25
+rust,weak,dfs,sequential,1,13,0.081068125,0,0,20000, 6,25
+rust,weak,dfs,sequential,1,14,0.075753042,0,0,20000, 6,25
+rust,weak,dfs,sequential,1,15,0.078156333,0,0,20000, 6,25
+rust,weak,dfs,sequential,1,16,0.082179916,0,0,20000, 6,25
+rust,weak,dfs,sequential,1,17,0.085229417,0,0,20000, 6,25
+rust,weak,dfs,sequential,1,18,0.103463500,0,0,20000, 6,25
+rust,weak,dfs,sequential,1,19,0.102070583,0,0,20000, 6,25
+rust,weak,dfs,sequential,1,20,0.081073042,0,0,20000, 6,25
+rust,weak,dfs,sequential,1,21,0.075646333,0,0,20000, 6,25
+rust,weak,dfs,sequential,1,22,0.077171166,0,0,20000, 6,25
+rust,weak,dfs,sequential,1,23,0.073719875,0,0,20000, 6,25
+rust,weak,dfs,sequential,1,24,0.075027250,0,0,20000, 6,25
+rust,weak,dfs,sequential,1,25,0.073875083,0,0,20000, 6,25
+rust,weak,dfs,sequential,1,26,0.073122625,0,0,20000, 6,25
+rust,weak,dfs,sequential,1,27,0.074550042,0,0,20000, 6,25
+rust,weak,dfs,sequential,1,28,0.074376709,0,0,20000, 6,25
+rust,weak,dfs,sequential,1,29,0.073661292,0,0,20000, 6,25
+rust,weak,dfs,sequential,1,30,0.073007084,0,0,20000, 6,25
+rust,weak,dfs,sequential,1,summary,0,0.079673578,0.008917826,20000
+rust,weak,bfs,parallel,1, 1,0.034954500,0,0,20000, 6,25
+rust,weak,bfs,parallel,1, 2,0.032263875,0,0,20000, 6,25
+rust,weak,bfs,parallel,1, 3,0.032087083,0,0,20000, 6,25
+rust,weak,bfs,parallel,1, 4,0.031299417,0,0,20000, 6,25
+rust,weak,bfs,parallel,1, 5,0.030915959,0,0,20000, 6,25
+rust,weak,bfs,parallel,1, 6,0.031615709,0,0,20000, 6,25
+rust,weak,bfs,parallel,1, 7,0.029868250,0,0,20000, 6,25
+rust,weak,bfs,parallel,1, 8,0.030184709,0,0,20000, 6,25
+rust,weak,bfs,parallel,1, 9,0.029908584,0,0,20000, 6,25
+rust,weak,bfs,parallel,1, 10,0.030469334,0,0,20000, 6,25
+rust,weak,bfs,parallel,1, 11,0.032617500,0,0,20000, 6,25
+rust,weak,bfs,parallel,1, 12,0.030730834,0,0,20000, 6,25
+rust,weak,bfs,parallel,1, 13,0.029973708,0,0,20000, 6,25
+rust,weak,bfs,parallel,1, 14,0.030818500,0,0,20000, 6,25
+rust,weak,bfs,parallel,1, 15,0.031857958,0,0,20000, 6,25
+rust,weak,bfs,parallel,1, 16,0.030698750,0,0,20000, 6,25
+rust,weak,bfs,parallel,1, 17,0.029869417,0,0,20000, 6,25
+rust,weak,bfs,parallel,1, 18,0.029841625,0,0,20000, 6,25
+rust,weak,bfs,parallel,1, 19,0.030967542,0,0,20000, 6,25
+rust,weak,bfs,parallel,1, 20,0.030105750,0,0,20000, 6,25
+rust,weak,bfs,parallel,1, 21,0.031678292,0,0,20000, 6,25
+rust,weak,bfs,parallel,1, 22,0.031770458,0,0,20000, 6,25
+rust,weak,bfs,parallel,1, 23,0.035548375,0,0,20000, 6,25
+rust,weak,bfs,parallel,1, 24,0.034719625,0,0,20000, 6,25
+rust,weak,bfs,parallel,1, 25,0.034644167,0,0,20000, 6,25
+rust,weak,bfs,parallel,1, 26,0.035517458,0,0,20000, 6,25
+rust,weak,bfs,parallel,1, 27,0.034944709,0,0,20000, 6,25
+rust,weak,bfs,parallel,1, 28,0.033327458,0,0,20000, 6,25
+rust,weak,bfs,parallel,1, 29,0.033358333,0,0,20000, 6,25
+rust,weak,bfs,parallel,1, 30,0.035211459,0,0,20000, 6,25
+rust,weak,bfs,parallel,1,summary,0,0.032058978,0.001949635,20000
+rust,weak,dfs,parallel,1, 1,0.003972792,0,0,20000, 6,25
+rust,weak,dfs,parallel,1, 2,0.003025292,0,0,20000, 6,25
+rust,weak,dfs,parallel,1, 3,0.003000042,0,0,20000, 6,25
+rust,weak,dfs,parallel,1, 4,0.003660250,0,0,20000, 6,25
+rust,weak,dfs,parallel,1, 5,0.003132000,0,0,20000, 6,25
+rust,weak,dfs,parallel,1, 6,0.002981333,0,0,20000, 6,25
+rust,weak,dfs,parallel,1, 7,0.002770917,0,0,20000, 6,25
+rust,weak,dfs,parallel,1, 8,0.002788417,0,0,20000, 6,25
+rust,weak,dfs,parallel,1, 9,0.003116000,0,0,20000, 6,25
+rust,weak,dfs,parallel,1, 10,0.002788750,0,0,20000, 6,25
+rust,weak,dfs,parallel,1, 11,0.002929792,0,0,20000, 6,25
+rust,weak,dfs,parallel,1, 12,0.002806208,0,0,20000, 6,25
+rust,weak,dfs,parallel,1, 13,0.002753791,0,0,20000, 6,25
+rust,weak,dfs,parallel,1, 14,0.002914917,0,0,20000, 6,25
+rust,weak,dfs,parallel,1, 15,0.003134333,0,0,20000, 6,25
+rust,weak,dfs,parallel,1, 16,0.003374958,0,0,20000, 6,25
+rust,weak,dfs,parallel,1, 17,0.003408458,0,0,20000, 6,25
+rust,weak,dfs,parallel,1, 18,0.002934917,0,0,20000, 6,25
+rust,weak,dfs,parallel,1, 19,0.003031125,0,0,20000, 6,25
+rust,weak,dfs,parallel,1, 20,0.003253167,0,0,20000, 6,25
+rust,weak,dfs,parallel,1, 21,0.002764709,0,0,20000, 6,25
+rust,weak,dfs,parallel,1, 22,0.003059209,0,0,20000, 6,25
+rust,weak,dfs,parallel,1, 23,0.003157667,0,0,20000, 6,25
+rust,weak,dfs,parallel,1, 24,0.003001916,0,0,20000, 6,25
+rust,weak,dfs,parallel,1, 25,0.003281667,0,0,20000, 6,25
+rust,weak,dfs,parallel,1, 26,0.002969500,0,0,20000, 6,25
+rust,weak,dfs,parallel,1, 27,0.002965958,0,0,20000, 6,25
+rust,weak,dfs,parallel,1, 28,0.002793333,0,0,20000, 6,25
+rust,weak,dfs,parallel,1, 29,0.002758833,0,0,20000, 6,25
+rust,weak,dfs,parallel,1, 30,0.002775292,0,0,20000, 6,25
+rust,weak,dfs,parallel,1,summary,0,0.003043518,0.000282893,20000
+rust,weak,bfs,parallel,2, 1,0.102346125,0,0,40000, 6,50
+rust,weak,bfs,parallel,2, 2,0.099681000,0,0,40000, 6,50
+rust,weak,bfs,parallel,2, 3,0.094730625,0,0,40000, 6,50
+rust,weak,bfs,parallel,2, 4,0.100655375,0,0,40000, 6,50
+rust,weak,bfs,parallel,2, 5,0.102598250,0,0,40000, 6,50
+rust,weak,bfs,parallel,2, 6,0.098728458,0,0,40000, 6,50
+rust,weak,bfs,parallel,2, 7,0.097808125,0,0,40000, 6,50
+rust,weak,bfs,parallel,2, 8,0.095167417,0,0,40000, 6,50
+rust,weak,bfs,parallel,2, 9,0.093555792,0,0,40000, 6,50
+rust,weak,bfs,parallel,2, 10,0.094368208,0,0,40000, 6,50
+rust,weak,bfs,parallel,2, 11,0.093658583,0,0,40000, 6,50
+rust,weak,bfs,parallel,2, 12,0.095119584,0,0,40000, 6,50
+rust,weak,bfs,parallel,2, 13,0.093257416,0,0,40000, 6,50
+rust,weak,bfs,parallel,2, 14,0.093596416,0,0,40000, 6,50
+rust,weak,bfs,parallel,2, 15,0.093959625,0,0,40000, 6,50
+rust,weak,bfs,parallel,2, 16,0.093418250,0,0,40000, 6,50
+rust,weak,bfs,parallel,2, 17,0.094323458,0,0,40000, 6,50
+rust,weak,bfs,parallel,2, 18,0.094536334,0,0,40000, 6,50
+rust,weak,bfs,parallel,2, 19,0.095200708,0,0,40000, 6,50
+rust,weak,bfs,parallel,2, 20,0.094017667,0,0,40000, 6,50
+rust,weak,bfs,parallel,2, 21,0.093525125,0,0,40000, 6,50
+rust,weak,bfs,parallel,2, 22,0.093794916,0,0,40000, 6,50
+rust,weak,bfs,parallel,2, 23,0.093633542,0,0,40000, 6,50
+rust,weak,bfs,parallel,2, 24,0.092709500,0,0,40000, 6,50
+rust,weak,bfs,parallel,2, 25,0.096045458,0,0,40000, 6,50
+rust,weak,bfs,parallel,2, 26,0.094092875,0,0,40000, 6,50
+rust,weak,bfs,parallel,2, 27,0.093600666,0,0,40000, 6,50
+rust,weak,bfs,parallel,2, 28,0.093404542,0,0,40000, 6,50
+rust,weak,bfs,parallel,2, 29,0.094083791,0,0,40000, 6,50
+rust,weak,bfs,parallel,2, 30,0.094127167,0,0,40000, 6,50
+rust,weak,bfs,parallel,2,summary,0,0.095324833,0.002739528,40000
+rust,weak,dfs,parallel,2, 1,0.011087875,0,0,40000, 6,50
+rust,weak,dfs,parallel,2, 2,0.009508167,0,0,40000, 6,50
+rust,weak,dfs,parallel,2, 3,0.009345792,0,0,40000, 6,50
+rust,weak,dfs,parallel,2, 4,0.009982667,0,0,40000, 6,50
+rust,weak,dfs,parallel,2, 5,0.009280500,0,0,40000, 6,50
+rust,weak,dfs,parallel,2, 6,0.009505959,0,0,40000, 6,50
+rust,weak,dfs,parallel,2, 7,0.009500416,0,0,40000, 6,50
+rust,weak,dfs,parallel,2, 8,0.009625667,0,0,40000, 6,50
+rust,weak,dfs,parallel,2, 9,0.009418417,0,0,40000, 6,50
+rust,weak,dfs,parallel,2, 10,0.009135167,0,0,40000, 6,50
+rust,weak,dfs,parallel,2, 11,0.009782958,0,0,40000, 6,50
+rust,weak,dfs,parallel,2, 12,0.009596042,0,0,40000, 6,50
+rust,weak,dfs,parallel,2, 13,0.009289459,0,0,40000, 6,50
+rust,weak,dfs,parallel,2, 14,0.009426208,0,0,40000, 6,50
+rust,weak,dfs,parallel,2, 15,0.009450625,0,0,40000, 6,50
+rust,weak,dfs,parallel,2, 16,0.009312417,0,0,40000, 6,50
+rust,weak,dfs,parallel,2, 17,0.009781042,0,0,40000, 6,50
+rust,weak,dfs,parallel,2, 18,0.009443083,0,0,40000, 6,50
+rust,weak,dfs,parallel,2, 19,0.009518333,0,0,40000, 6,50
+rust,weak,dfs,parallel,2, 20,0.009202625,0,0,40000, 6,50
+rust,weak,dfs,parallel,2, 21,0.009105458,0,0,40000, 6,50
+rust,weak,dfs,parallel,2, 22,0.009417791,0,0,40000, 6,50
+rust,weak,dfs,parallel,2, 23,0.009577500,0,0,40000, 6,50
+rust,weak,dfs,parallel,2, 24,0.009162209,0,0,40000, 6,50
+rust,weak,dfs,parallel,2, 25,0.009089084,0,0,40000, 6,50
+rust,weak,dfs,parallel,2, 26,0.009294167,0,0,40000, 6,50
+rust,weak,dfs,parallel,2, 27,0.008977250,0,0,40000, 6,50
+rust,weak,dfs,parallel,2, 28,0.008767209,0,0,40000, 6,50
+rust,weak,dfs,parallel,2, 29,0.008818708,0,0,40000, 6,50
+rust,weak,dfs,parallel,2, 30,0.009082750,0,0,40000, 6,50
+rust,weak,dfs,parallel,2,summary,0,0.009416185,0.000417757,40000
+rust,weak,bfs,parallel,4, 1,0.310346334,0,0,80000, 6,100
+rust,weak,bfs,parallel,4, 2,0.305973458,0,0,80000, 6,100
+rust,weak,bfs,parallel,4, 3,0.307973250,0,0,80000, 6,100
+rust,weak,bfs,parallel,4, 4,0.304910042,0,0,80000, 6,100
+rust,weak,bfs,parallel,4, 5,0.371021750,0,0,80000, 6,100
+rust,weak,bfs,parallel,4, 6,0.328031875,0,0,80000, 6,100
+rust,weak,bfs,parallel,4, 7,0.303781875,0,0,80000, 6,100
+rust,weak,bfs,parallel,4, 8,0.309499458,0,0,80000, 6,100
+rust,weak,bfs,parallel,4, 9,0.307380125,0,0,80000, 6,100
+rust,weak,bfs,parallel,4, 10,0.306098125,0,0,80000, 6,100
+rust,weak,bfs,parallel,4, 11,0.307098375,0,0,80000, 6,100
+rust,weak,bfs,parallel,4, 12,0.307409000,0,0,80000, 6,100
+rust,weak,bfs,parallel,4, 13,0.304669583,0,0,80000, 6,100
+rust,weak,bfs,parallel,4, 14,0.310227500,0,0,80000, 6,100
+rust,weak,bfs,parallel,4, 15,0.327435792,0,0,80000, 6,100
+rust,weak,bfs,parallel,4, 16,0.303586166,0,0,80000, 6,100
+rust,weak,bfs,parallel,4, 17,0.308900542,0,0,80000, 6,100
+rust,weak,bfs,parallel,4, 18,0.309590167,0,0,80000, 6,100
+rust,weak,bfs,parallel,4, 19,0.302590916,0,0,80000, 6,100
+rust,weak,bfs,parallel,4, 20,0.302226250,0,0,80000, 6,100
+rust,weak,bfs,parallel,4, 21,0.305590667,0,0,80000, 6,100
+rust,weak,bfs,parallel,4, 22,0.309917667,0,0,80000, 6,100
+rust,weak,bfs,parallel,4, 23,0.307376208,0,0,80000, 6,100
+rust,weak,bfs,parallel,4, 24,0.308226792,0,0,80000, 6,100
+rust,weak,bfs,parallel,4, 25,0.304749792,0,0,80000, 6,100
+rust,weak,bfs,parallel,4, 26,0.306115625,0,0,80000, 6,100
+rust,weak,bfs,parallel,4, 27,0.307238958,0,0,80000, 6,100
+rust,weak,bfs,parallel,4, 28,0.307314500,0,0,80000, 6,100
+rust,weak,bfs,parallel,4, 29,0.306170292,0,0,80000, 6,100
+rust,weak,bfs,parallel,4, 30,0.307291459,0,0,80000, 6,100
+rust,weak,bfs,parallel,4,summary,0,0.310291418,0.012822421,80000
+rust,weak,dfs,parallel,4, 1,0.047123333,0,0,80000, 6,100
+rust,weak,dfs,parallel,4, 2,0.046930125,0,0,80000, 6,100
+rust,weak,dfs,parallel,4, 3,0.047703542,0,0,80000, 6,100
+rust,weak,dfs,parallel,4, 4,0.047896208,0,0,80000, 6,100
+rust,weak,dfs,parallel,4, 5,0.047914583,0,0,80000, 6,100
+rust,weak,dfs,parallel,4, 6,0.045975375,0,0,80000, 6,100
+rust,weak,dfs,parallel,4, 7,0.046870541,0,0,80000, 6,100
+rust,weak,dfs,parallel,4, 8,0.047663042,0,0,80000, 6,100
+rust,weak,dfs,parallel,4, 9,0.046253333,0,0,80000, 6,100
+rust,weak,dfs,parallel,4, 10,0.047360916,0,0,80000, 6,100
+rust,weak,dfs,parallel,4, 11,0.045821042,0,0,80000, 6,100
+rust,weak,dfs,parallel,4, 12,0.047788125,0,0,80000, 6,100
+rust,weak,dfs,parallel,4, 13,0.047395250,0,0,80000, 6,100
+rust,weak,dfs,parallel,4, 14,0.048092000,0,0,80000, 6,100
+rust,weak,dfs,parallel,4, 15,0.045433542,0,0,80000, 6,100
+rust,weak,dfs,parallel,4, 16,0.046817583,0,0,80000, 6,100
+rust,weak,dfs,parallel,4, 17,0.046365375,0,0,80000, 6,100
+rust,weak,dfs,parallel,4, 18,0.046694209,0,0,80000, 6,100
+rust,weak,dfs,parallel,4, 19,0.046987792,0,0,80000, 6,100
+rust,weak,dfs,parallel,4, 20,0.046078417,0,0,80000, 6,100
+rust,weak,dfs,parallel,4, 21,0.046532917,0,0,80000, 6,100
+rust,weak,dfs,parallel,4, 22,0.045519125,0,0,80000, 6,100
+rust,weak,dfs,parallel,4, 23,0.046774416,0,0,80000, 6,100
+rust,weak,dfs,parallel,4, 24,0.046751000,0,0,80000, 6,100
+rust,weak,dfs,parallel,4, 25,0.045823500,0,0,80000, 6,100
+rust,weak,dfs,parallel,4, 26,0.047148458,0,0,80000, 6,100
+rust,weak,dfs,parallel,4, 27,0.046604667,0,0,80000, 6,100
+rust,weak,dfs,parallel,4, 28,0.047452667,0,0,80000, 6,100
+rust,weak,dfs,parallel,4, 29,0.045728084,0,0,80000, 6,100
+rust,weak,dfs,parallel,4, 30,0.045908917,0,0,80000, 6,100
+rust,weak,dfs,parallel,4,summary,0,0.046780269,0.000769964,80000
+rust,weak,bfs,parallel,8, 1,1.469829375,0,0,160000, 6,200
+rust,weak,bfs,parallel,8, 2,1.507737792,0,0,160000, 6,200
+rust,weak,bfs,parallel,8, 3,1.503362875,0,0,160000, 6,200
+rust,weak,bfs,parallel,8, 4,1.569004667,0,0,160000, 6,200
+rust,weak,bfs,parallel,8, 5,1.571815084,0,0,160000, 6,200
+rust,weak,bfs,parallel,8, 6,1.574223542,0,0,160000, 6,200
+rust,weak,bfs,parallel,8, 7,1.554717250,0,0,160000, 6,200
+rust,weak,bfs,parallel,8, 8,1.610049292,0,0,160000, 6,200
+rust,weak,bfs,parallel,8, 9,1.659304791,0,0,160000, 6,200
+rust,weak,bfs,parallel,8, 10,1.635922125,0,0,160000, 6,200
+rust,weak,bfs,parallel,8, 11,1.553262208,0,0,160000, 6,200
+rust,weak,bfs,parallel,8, 12,1.494345459,0,0,160000, 6,200
+rust,weak,bfs,parallel,8, 13,1.535896875,0,0,160000, 6,200
+rust,weak,bfs,parallel,8, 14,1.518776625,0,0,160000, 6,200
+rust,weak,bfs,parallel,8, 15,1.539189625,0,0,160000, 6,200
+rust,weak,bfs,parallel,8, 16,1.468537458,0,0,160000, 6,200
+rust,weak,bfs,parallel,8, 17,1.477605625,0,0,160000, 6,200
+rust,weak,bfs,parallel,8, 18,1.465620834,0,0,160000, 6,200
+rust,weak,bfs,parallel,8, 19,1.468958667,0,0,160000, 6,200
+rust,weak,bfs,parallel,8, 20,1.481653625,0,0,160000, 6,200
+rust,weak,bfs,parallel,8, 21,1.446906916,0,0,160000, 6,200
+rust,weak,bfs,parallel,8, 22,1.437690667,0,0,160000, 6,200
+rust,weak,bfs,parallel,8, 23,1.431197459,0,0,160000, 6,200
+rust,weak,bfs,parallel,8, 24,1.453898791,0,0,160000, 6,200
+rust,weak,bfs,parallel,8, 25,1.430030875,0,0,160000, 6,200
+rust,weak,bfs,parallel,8, 26,1.448478292,0,0,160000, 6,200
+rust,weak,bfs,parallel,8, 27,1.452371709,0,0,160000, 6,200
+rust,weak,bfs,parallel,8, 28,1.490202125,0,0,160000, 6,200
+rust,weak,bfs,parallel,8, 29,1.477825667,0,0,160000, 6,200
+rust,weak,bfs,parallel,8, 30,1.475079500,0,0,160000, 6,200
+rust,weak,bfs,parallel,8,summary,0,1.506783193,0.061193314,160000
+rust,weak,dfs,parallel,8, 1,0.100193375,0,0,160000, 6,200
+rust,weak,dfs,parallel,8, 2,0.097849584,0,0,160000, 6,200
+rust,weak,dfs,parallel,8, 3,0.098247792,0,0,160000, 6,200
+rust,weak,dfs,parallel,8, 4,0.098025250,0,0,160000, 6,200
+rust,weak,dfs,parallel,8, 5,0.098043250,0,0,160000, 6,200
+rust,weak,dfs,parallel,8, 6,0.096310875,0,0,160000, 6,200
+rust,weak,dfs,parallel,8, 7,0.096317041,0,0,160000, 6,200
+rust,weak,dfs,parallel,8, 8,0.095777708,0,0,160000, 6,200
+rust,weak,dfs,parallel,8, 9,0.097665833,0,0,160000, 6,200
+rust,weak,dfs,parallel,8, 10,0.098647041,0,0,160000, 6,200
+rust,weak,dfs,parallel,8, 11,0.097076792,0,0,160000, 6,200
+rust,weak,dfs,parallel,8, 12,0.098872500,0,0,160000, 6,200
+rust,weak,dfs,parallel,8, 13,0.095715667,0,0,160000, 6,200
+rust,weak,dfs,parallel,8, 14,0.096499792,0,0,160000, 6,200
+rust,weak,dfs,parallel,8, 15,0.098307916,0,0,160000, 6,200
+rust,weak,dfs,parallel,8, 16,0.097818041,0,0,160000, 6,200
+rust,weak,dfs,parallel,8, 17,0.095470042,0,0,160000, 6,200
+rust,weak,dfs,parallel,8, 18,0.097268166,0,0,160000, 6,200
+rust,weak,dfs,parallel,8, 19,0.097549792,0,0,160000, 6,200
+rust,weak,dfs,parallel,8, 20,0.096614292,0,0,160000, 6,200
+rust,weak,dfs,parallel,8, 21,0.101614250,0,0,160000, 6,200
+rust,weak,dfs,parallel,8, 22,0.096729959,0,0,160000, 6,200
+rust,weak,dfs,parallel,8, 23,0.097945500,0,0,160000, 6,200
+rust,weak,dfs,parallel,8, 24,0.094481375,0,0,160000, 6,200
+rust,weak,dfs,parallel,8, 25,0.098027375,0,0,160000, 6,200
+rust,weak,dfs,parallel,8, 26,0.097714875,0,0,160000, 6,200
+rust,weak,dfs,parallel,8, 27,0.098746125,0,0,160000, 6,200
+rust,weak,dfs,parallel,8, 28,0.097681625,0,0,160000, 6,200
+rust,weak,dfs,parallel,8, 29,0.097145000,0,0,160000, 6,200
+rust,weak,dfs,parallel,8, 30,0.100398750,0,0,160000, 6,200
+rust,weak,dfs,parallel,8,summary,0,0.097625186,0.001490098,160000

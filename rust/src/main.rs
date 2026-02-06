@@ -1,6 +1,7 @@
 mod graph;
 mod sequential;
 mod parallel;
+mod benchmark;
 
 use std::sync::Arc;
 use std::collections::HashSet;
@@ -10,6 +11,8 @@ use sequential::bfs_seq::bfs;
 use sequential::dfs_seq::dfs;
 use parallel::bfs_par::bfs_parallel;
 use parallel::dfs_par::dfs_parallel;
+use benchmark::benchmark_strong::run as run_strong_benchmark;
+use benchmark::benchmark_weak::run as run_weak_benchmark;
 
 fn main() {
     let mut g = Graph::new();
@@ -40,4 +43,7 @@ fn main() {
 
     println!("DFS seq: {}", dfs_seq_res.len());
     println!("DFS par: {}", dfs_par_res.len());
+
+    run_strong_benchmark();
+    run_weak_benchmark();
 }
