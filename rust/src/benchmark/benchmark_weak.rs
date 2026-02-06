@@ -47,11 +47,11 @@ pub fn run() {
                 let _ = bfs(&graph, 0);
                 let dt = t0.elapsed().as_secs_f64();
                 times.push(dt);
-                rows.push(format!("rust,weak,bfs,sequential,1,{},{:.9},0,0,{}, {},{}", r, dt, nodes, degree, starts));
+                rows.push(format!("rust,weak,bfs,sequential,1,{},{:.9},0,0,{},{},{}", r, dt, nodes, degree, starts));
             }
             let avg = mean(&times);
             let sd = stddev_sample(&times);
-            rows.push(format!("rust,weak,bfs,sequential,1,summary,0,{:.9},{:.9},{}", avg, sd, nodes));
+            rows.push(format!("rust,weak,bfs,sequential,1,summary,0,{:.9},{:.9},{},{},{}", avg, sd, nodes, degree, starts));
 
             //DFS seq
             let mut times: Vec<f64> = Vec::with_capacity(RUNS);
@@ -62,11 +62,11 @@ pub fn run() {
                 }
                 let dt = t0.elapsed().as_secs_f64();
                 times.push(dt);
-                rows.push(format!("rust,weak,dfs,sequential,1,{},{:.9},0,0,{}, {},{}", r, dt, nodes, degree, starts));
+                rows.push(format!("rust,weak,dfs,sequential,1,{},{:.9},0,0,{},{},{}", r, dt, nodes, degree, starts));
             }
             let avg = mean(&times);
             let sd = stddev_sample(&times);
-            rows.push(format!("rust,weak,dfs,sequential,1,summary,0,{:.9},{:.9},{}", avg, sd, nodes));
+            rows.push(format!("rust,weak,dfs,sequential,1,summary,0,{:.9},{:.9},{},{},{}", avg, sd, nodes, degree, starts));
         }
 
         //PAR for all cores
@@ -78,11 +78,11 @@ pub fn run() {
                 let _ = bfs_parallel(Arc::clone(&graph), 0, c);
                 let dt = t0.elapsed().as_secs_f64();
                 times.push(dt);
-                rows.push(format!("rust,weak,bfs,parallel,{}, {},{:.9},0,0,{}, {},{}", c, r, dt, nodes, degree, starts));
+                rows.push(format!("rust,weak,bfs,parallel,{},{},{:.9},0,0,{},{},{}", c, r, dt, nodes, degree, starts));
             }
             let avg = mean(&times);
             let sd = stddev_sample(&times);
-            rows.push(format!("rust,weak,bfs,parallel,{},summary,0,{:.9},{:.9},{}", c, avg, sd, nodes));
+            rows.push(format!("rust,weak,bfs,parallel,{},summary,0,{:.9},{:.9},{},{},{}", c, avg, sd, nodes, degree, starts));
         }
 
         //DFS par
@@ -93,11 +93,11 @@ pub fn run() {
                 let _ = dfs_parallel(Arc::clone(&graph), start_nodes.clone(), c);
                 let dt = t0.elapsed().as_secs_f64();
                 times.push(dt);
-                rows.push(format!("rust,weak,dfs,parallel,{}, {},{:.9},0,0,{}, {},{}", c, r, dt, nodes, degree, starts));
+                rows.push(format!("rust,weak,dfs,parallel,{},{},{:.9},0,0,{},{},{}", c, r, dt, nodes, degree, starts));
             }
             let avg = mean(&times);
             let sd = stddev_sample(&times);
-            rows.push(format!("rust,weak,dfs,parallel,{},summary,0,{:.9},{:.9},{}", c, avg, sd, nodes));
+            rows.push(format!("rust,weak,dfs,parallel,{},summary,0,{:.9},{:.9},{},{},{}", c, avg, sd, nodes, degree, starts));
         }
     }
 
