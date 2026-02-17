@@ -2,6 +2,7 @@ mod graph;
 mod sequential;
 mod parallel;
 mod benchmark;
+mod visualization;
 
 use std::sync::Arc;
 use std::collections::HashSet;
@@ -13,6 +14,7 @@ use parallel::bfs_par::bfs_parallel;
 use parallel::dfs_par::dfs_parallel;
 use benchmark::benchmark_strong::run as run_strong_benchmark;
 use benchmark::benchmark_weak::run as run_weak_benchmark;
+use visualization::run_visualization;
 
 fn main() {
     let mut g = Graph::new();
@@ -46,4 +48,8 @@ fn main() {
 
     run_strong_benchmark();
     run_weak_benchmark();
+
+    if let Err(err) = run_visualization() {
+        eprintln!("Visualization failed: {}", err);
+    }
 }
