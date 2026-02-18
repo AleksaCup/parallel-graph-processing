@@ -6,14 +6,14 @@ from python.benchmark.utils import measure_time, save_results
 
 import os
 
-RESULTS_FILE = "data/results/python_bfs_weak.csv"
+RESULTS_FILE = "python/data/results/python_bfs_weak.csv"
 
 BASE_NODES = 10_000
 BASE_EDGES = 30_000
 
 
 def main():
-    os.makedirs("data/results", exist_ok=True)
+    os.makedirs("python/data/results", exist_ok=True)
 
     for cores in [1, 2, 4, 8]:
         num_nodes = BASE_NODES * cores

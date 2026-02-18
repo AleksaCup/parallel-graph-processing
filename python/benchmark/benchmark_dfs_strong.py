@@ -6,11 +6,11 @@ from python.benchmark.utils import measure_time, save_results
 
 import os
 
-RESULTS_FILE = "data/results/python_dfs_strong.csv"
+RESULTS_FILE = "python/data/results/python_dfs_strong.csv"
 
 
 def main():
-    os.makedirs("data/results", exist_ok=True)
+    os.makedirs("python/data/results", exist_ok=True)
 
     graph = generate_random_graph(
         num_nodes=20_000,

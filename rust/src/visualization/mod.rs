@@ -116,12 +116,12 @@ fn collect_rust_rows(scaling: &str) -> Result<Vec<BenchRow>, Box<dyn Error>> {
 fn collect_python_rows(scaling: &str) -> Result<Vec<BenchRow>, Box<dyn Error>> {
     let (bfs_path, dfs_path) = match scaling {
         "strong" => (
-            "data/results/python_bfs_strong.csv",
-            "data/results/python_dfs_strong.csv",
+            "python/data/results/python_bfs_strong.csv",
+            "python/data/results/python_dfs_strong.csv",
         ),
         "weak" => (
-            "data/results/python_bfs_weak.csv",
-            "data/results/python_dfs_weak.csv",
+            "python/data/results/python_bfs_weak.csv",
+            "python/data/results/python_dfs_weak.csv",
         ),
         _ => return Err("Unsupported scaling type".into()),
     };
@@ -217,14 +217,14 @@ fn build_speedup_series(rows: &[BenchRow], scaling: &str) -> Vec<PlotSeries> {
    // fallback ako procena ne uspe
     let mut f_est = 0.1_f64;
 
-    // proceni f iz prve merene serije (npr BFS)
+    // proceni f iz prve merene serije
     if let Some(first_measured) = series.first() {
         if let Some(f) = estimate_f_from_measured(&first_measured.points) {
             f_est = f;
         }
     }
 
-    // teorijska linija po traženom zakonu
+    // teorijska linija(Amdahl ili Gustafson) na osnovu procenjenog f
     let theory_points: Vec<(usize, f64)> = cores
         .iter()
         .map(|&c| {
@@ -247,7 +247,7 @@ fn build_speedup_series(rows: &[BenchRow], scaling: &str) -> Vec<PlotSeries> {
         color: GREEN,
     });
 
-    // (opciono) zadrži i idealnu S=p liniju radi poređenja
+    //idealna S=p linija samo zbog poredjenja
     let ideal_points: Vec<(usize, f64)> = cores.iter().map(|&c| (c, c as f64)).collect();
     series.push(PlotSeries {
         label: "Ideal linear (S=p)".to_string(),
