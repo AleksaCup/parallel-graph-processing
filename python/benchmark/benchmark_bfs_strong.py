@@ -1,20 +1,24 @@
+from pathlib import Path
+
 from python.graph import generate_random_graph
 from python.sequential.bfs_seq import bfs
 from python.parallel.bfs_par import bfs_parallel
 
-from python.benchmark.utils import measure_time, save_results
+from python.benchmark.utils import measure_time, reset_results_file, save_results
 
 import os
 
-RESULTS_FILE = "python/data/results/python_bfs_strong.csv"
+REPO_ROOT = Path(__file__).resolve().parents[2]
+RESULTS_FILE = REPO_ROOT / "python/data/results/python_bfs_strong.csv"
 
 
 def main():
-    os.makedirs("python/data/results", exist_ok=True)
+    os.makedirs(REPO_ROOT / "python/data/results", exist_ok=True)
+    reset_results_file(RESULTS_FILE)
 
     graph = generate_random_graph(
-        num_nodes=20_000,
-        num_edges=60_000,
+        num_nodes=100_000,
+        num_edges=300_000,
         seed=42
     )
 

@@ -1,5 +1,5 @@
-use std::collections::HashSet;
 use crate::graph::Graph;
+use std::collections::HashSet;
 
 pub fn dfs(graph: &Graph, start: usize) -> HashSet<usize> {
     let mut visited = HashSet::new();

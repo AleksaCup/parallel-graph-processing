@@ -1,20 +1,32 @@
+from pathlib import Path
+
 from python.graph import generate_random_graph
 from python.sequential.dfs_seq import dfs
 from python.parallel.dfs_par import dfs_parallel
 
-from python.benchmark.utils import measure_time, save_results
+from python.benchmark.utils import measure_time, reset_results_file, save_results
 
 import os
 
-RESULTS_FILE = "python/data/results/python_dfs_weak.csv"
+REPO_ROOT = Path(__file__).resolve().parents[2]
+RESULTS_FILE = REPO_ROOT / "python/data/results/python_dfs_weak.csv"
 
-BASE_NODES = 10_000
-BASE_EDGES = 30_000
-BASE_STARTS = 25
+BASE_NODES = 25_000
+BASE_EDGES = 75_000
+BASE_STARTS = 40
+
+
+def dfs_multi_start_seq(graph, start_nodes):
+    visited = set()
+    for s in start_nodes:
+        if s not in visited:
+            visited.update(dfs(graph, s))
+    return visited
 
 
 def main():
-    os.makedirs("python/data/results", exist_ok=True)
+    os.makedirs(REPO_ROOT / "python/data/results", exist_ok=True)
+    reset_results_file(RESULTS_FILE)
 
     for cores in [1, 2, 4, 8]:
         num_nodes = BASE_NODES * cores
@@ -30,7 +42,7 @@ def main():
         # seq dfs (1 core)
         if cores == 1:
             seq_times = measure_time(
-                lambda: [dfs(graph, s) for s in start_nodes]
+                lambda: dfs_multi_start_seq(graph, start_nodes)
             )
 
             save_results(

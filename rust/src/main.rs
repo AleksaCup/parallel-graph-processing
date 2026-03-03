@@ -5,8 +5,9 @@ mod parallel;
 mod sequential;
 mod visualization;
 
-use std::sync::Arc;
 use std::collections::HashSet;
+use std::env;
+use std::sync::Arc;
 
 use benchmark::benchmark_strong::run as run_strong_benchmark;
 use benchmark::benchmark_weak::run as run_weak_benchmark;
@@ -23,6 +24,31 @@ use sequential::dfs_seq::dfs;
 use visualization::run_visualization;
 
 fn main() {
+    let args: Vec<String> = env::args().skip(1).collect();
+    let viz_only = args.iter().any(|a| a == "--viz-only");
+    let bench_only = args.iter().any(|a| a == "--bench-only");
+    let help = args.iter().any(|a| a == "-h" || a == "--help");
+
+    if help {
+        println!("Usage: cargo run --manifest-path rust/Cargo.toml -- [--viz-only|--bench-only]");
+        println!("  --viz-only   generate plots only (requires existing CSV files)");
+        println!("  --bench-only run benchmarks only (without plot generation)");
+        return;
+    }
+
+    if viz_only && bench_only {
+        eprintln!("Use either --viz-only or --bench-only, not both.");
+        std::process::exit(2);
+    }
+
+    if viz_only {
+        if let Err(err) = run_visualization() {
+            eprintln!("Visualization failed: {}", err);
+            std::process::exit(1);
+        }
+        return;
+    }
+
     let mut g = Graph::new();
 
     g.add_edge(0, 1);
@@ -64,6 +90,10 @@ fn main() {
 
     run_strong_benchmark();
     run_weak_benchmark();
+
+    if bench_only {
+        return;
+    }
 
     if let Err(err) = run_visualization() {
         eprintln!("Visualization failed: {}", err);

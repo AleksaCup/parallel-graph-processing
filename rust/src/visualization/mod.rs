@@ -48,8 +48,8 @@ fn parse_csv_rows(path: &Path) -> Result<Vec<HashMap<String, String>>, Box<dyn E
     Ok(rows)
 }
 
-fn parse_rust_bench(path: &str) -> Result<Vec<BenchRow>, Box<dyn Error>> {
-    let rows = parse_csv_rows(Path::new(path))?;
+fn parse_rust_bench(path: &Path) -> Result<Vec<BenchRow>, Box<dyn Error>> {
+    let rows = parse_csv_rows(path)?;
     let mut parsed = Vec::new();
 
     for row in rows {
@@ -78,60 +78,62 @@ fn parse_rust_bench(path: &str) -> Result<Vec<BenchRow>, Box<dyn Error>> {
     Ok(parsed)
 }
 
-fn parse_python_bench(path: &str, algorithm: &str) -> Result<Vec<BenchRow>, Box<dyn Error>> {
-    let rows = parse_csv_rows(Path::new(path))?;
-    let mut bucket: HashMap<(String, usize), Vec<f64>> = HashMap::new();
+fn parse_python_bench(path: &Path, algorithm: &str) -> Result<Vec<BenchRow>, Box<dyn Error>> {
+    let rows = parse_csv_rows(path)?;
+    let mut parsed = Vec::new();
 
     for row in rows {
+        let run = row.get("run").cloned();
+        if run.as_deref() != Some("summary") {
+            continue;
+        }
+
         let version = row.get("version").ok_or("Missing version")?.to_string();
         let cores = row.get("cores").ok_or("Missing cores")?.parse::<usize>()?;
-        let time = row.get("time").ok_or("Missing time")?.parse::<f64>()?;
+        let time = row
+            .get("avg_time")
+            .ok_or("Missing avg_time")?
+            .parse::<f64>()?;
 
-        bucket.entry((version, cores)).or_default().push(time);
-    }
-
-    let mut parsed = Vec::new();
-    for ((version, cores), times) in bucket {
-        let avg = times.iter().sum::<f64>() / times.len() as f64;
         parsed.push(BenchRow {
             algorithm: algorithm.to_string(),
             version,
             cores,
-            run: Some("summary".to_string()),
-            time: avg,
+            run,
+            time,
         });
     }
 
     Ok(parsed)
 }
 
-fn collect_rust_rows(scaling: &str) -> Result<Vec<BenchRow>, Box<dyn Error>> {
+fn collect_rust_rows(root: &Path, scaling: &str) -> Result<Vec<BenchRow>, Box<dyn Error>> {
     match scaling {
-        "strong" => parse_rust_bench("data/results/rust_strong.csv"),
-        "weak" => parse_rust_bench("data/results/rust_weak.csv"),
+        "strong" => parse_rust_bench(&root.join("rust/data/results/rust_strong.csv")),
+        "weak" => parse_rust_bench(&root.join("rust/data/results/rust_weak.csv")),
         _ => Err("Unsupported scaling type".into()),
     }
 }
 
-fn collect_python_rows(scaling: &str) -> Result<Vec<BenchRow>, Box<dyn Error>> {
+fn collect_python_rows(root: &Path, scaling: &str) -> Result<Vec<BenchRow>, Box<dyn Error>> {
     let (bfs_path, dfs_path) = match scaling {
         "strong" => (
-            "python/data/results/python_bfs_strong.csv",
-            "python/data/results/python_dfs_strong.csv",
+            root.join("python/data/results/python_bfs_strong.csv"),
+            root.join("python/data/results/python_dfs_strong.csv"),
         ),
         "weak" => (
-            "python/data/results/python_bfs_weak.csv",
-            "python/data/results/python_dfs_weak.csv",
+            root.join("python/data/results/python_bfs_weak.csv"),
+            root.join("python/data/results/python_dfs_weak.csv"),
         ),
         _ => return Err("Unsupported scaling type".into()),
     };
 
-    if !Path::new(bfs_path).exists() || !Path::new(dfs_path).exists() {
+    if !bfs_path.exists() || !dfs_path.exists() {
         return Ok(Vec::new());
     }
 
-    let mut rows = parse_python_bench(bfs_path, "bfs")?;
-    rows.extend(parse_python_bench(dfs_path, "dfs")?);
+    let mut rows = parse_python_bench(&bfs_path, "bfs")?;
+    rows.extend(parse_python_bench(&dfs_path, "dfs")?);
     Ok(rows)
 }
 
@@ -156,14 +158,19 @@ fn unique_cores(rows: &[BenchRow]) -> Vec<usize> {
     set.into_iter().collect()
 }
 
-fn estimate_f_from_measured(points: &[(usize, f64)]) -> Option<f64> {
+fn estimate_f_from_measured(points: &[(usize, f64)], scaling: &str) -> Option<f64> {
     // koristi prvo p > 1 za procenu sekvencijalnog dela
     let (p, s) = points.iter().find(|(p, s)| *p > 1 && *s > 0.0)?;
     let p = *p as f64;
     let s = *s;
 
-    // iz Amdahl relacije: f = (1/S - 1/p) / (1 - 1/p)
-    let f = (1.0 / s - 1.0 / p) / (1.0 - 1.0 / p);
+    let f = if scaling == "strong" {
+        // iz Amdahl relacije: f = (1/S - 1/p) / (1 - 1/p)
+        (1.0 / s - 1.0 / p) / (1.0 - 1.0 / p)
+    } else {
+        // iz Gustafson relacije: S = p - f*(p-1) => f = (p-S)/(p-1)
+        (p - s) / (p - 1.0)
+    };
     Some(f.clamp(0.0, 1.0))
 }
 
@@ -176,7 +183,6 @@ fn gustafson_speedup(p: usize, f: f64) -> f64 {
     let p = p as f64;
     p - f * (p - 1.0)
 }
-
 
 fn build_speedup_series(rows: &[BenchRow], scaling: &str) -> Vec<PlotSeries> {
     let cores = unique_cores(rows);
@@ -200,7 +206,12 @@ fn build_speedup_series(rows: &[BenchRow], scaling: &str) -> Vec<PlotSeries> {
                         None
                     }
                 }) {
-                    pts.push((core, t1 / tp));
+                    let measured = if scaling == "strong" {
+                        t1 / tp
+                    } else {
+                        (core as f64) * (t1 / tp)
+                    };
+                    pts.push((core, measured));
                 }
             }
 
@@ -214,12 +225,12 @@ fn build_speedup_series(rows: &[BenchRow], scaling: &str) -> Vec<PlotSeries> {
         }
     }
 
-   // fallback ako procena ne uspe
+    // fallback ako procena ne uspe
     let mut f_est = 0.1_f64;
 
     // proceni f iz prve merene serije
     if let Some(first_measured) = series.first() {
-        if let Some(f) = estimate_f_from_measured(&first_measured.points) {
+        if let Some(f) = estimate_f_from_measured(&first_measured.points, scaling) {
             f_est = f;
         }
     }
@@ -254,7 +265,6 @@ fn build_speedup_series(rows: &[BenchRow], scaling: &str) -> Vec<PlotSeries> {
         points: ideal_points,
         color: MAGENTA,
     });
-
 
     series
 }
@@ -335,9 +345,9 @@ pub fn run_visualization() -> Result<(), Box<dyn Error>> {
     for language in ["rust", "python"] {
         for scaling in ["strong", "weak"] {
             let rows = if language == "rust" {
-                collect_rust_rows(scaling)?
+                collect_rust_rows(&root, scaling)?
             } else {
-                collect_python_rows(scaling)?
+                collect_python_rows(&root, scaling)?
             };
 
             if rows.is_empty() {
