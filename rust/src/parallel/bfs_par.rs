@@ -22,11 +22,14 @@ pub fn bfs_parallel(graph: Arc<Graph>, start: usize, num_threads: usize) -> Hash
 
             let handle = thread::spawn(move || {
                 let mut next = Vec::new();
-                let mut visited_guard = visited.lock().unwrap();
 
                 for u in local_frontier {
                     for &v in graph.neighbors(u) {
-                        if visited_guard.insert(v) {
+                        let inserted = {
+                            let mut visited_guard = visited.lock().unwrap();
+                            visited_guard.insert(v)
+                        };
+                        if inserted {
                             next.push(v);
                         }
                     }

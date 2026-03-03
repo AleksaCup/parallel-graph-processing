@@ -1,5 +1,5 @@
-use std::collections::{HashSet, VecDeque};
 use crate::graph::Graph;
+use std::collections::{HashSet, VecDeque};
 
 pub fn bfs(graph: &Graph, start: usize) -> HashSet<usize> {
     let mut visited = HashSet::new();

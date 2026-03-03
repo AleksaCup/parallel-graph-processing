@@ -63,6 +63,7 @@ U programskom jeziku Rust biće realizovano:
 - paralelno procesiranje grafa podelom posla po čvorovima ili podgrafovima
 - sinhronizacija pristupa zajedničkim resursima
 - merenje vremena izvršavanja i poređenje sa Python implementacijom (i sekvenc. i paralelno)
+- sekvencijalno i paralelno određivanje broja povezanih komponenti u Rust-u
 
 Rust implementacija ima za cilj da pokaže prednosti upravljanja memorijom na niskom nivou i
 efikasnijeg paralelizma.

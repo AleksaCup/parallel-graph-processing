@@ -4,7 +4,11 @@ use std::thread;
 
 use crate::graph::Graph;
 
-pub fn dfs_parallel(graph: Arc<Graph>, start_nodes: Vec<usize>, num_threads: usize) -> HashSet<usize> {
+pub fn dfs_parallel(
+    graph: Arc<Graph>,
+    start_nodes: Vec<usize>,
+    num_threads: usize,
+) -> HashSet<usize> {
     let visited = Arc::new(Mutex::new(HashSet::new()));
     let chunk_size = (start_nodes.len() / num_threads).max(1);
 

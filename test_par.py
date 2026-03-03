@@ -5,6 +5,12 @@ from python.sequential.dfs_seq import dfs
 
 from python.parallel.bfs_par import bfs_parallel
 from python.parallel.dfs_par import dfs_parallel
+from python.components import (
+    connected_components_bfs,
+    connected_components_bfs_parallel,
+    connected_components_dfs,
+    connected_components_dfs_parallel,
+)
 
 
 if __name__ == "__main__":
@@ -28,3 +34,8 @@ if __name__ == "__main__":
 
     print("DFS seq:", len(dfs_seq_res))
     print("DFS par:", len(dfs_par_res))
+
+    print("CC BFS seq:", connected_components_bfs(g))
+    print("CC BFS par:", connected_components_bfs_parallel(g))
+    print("CC DFS seq:", connected_components_dfs(g))
+    print("CC DFS par:", connected_components_dfs_parallel(g))

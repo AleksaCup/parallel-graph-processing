@@ -1,19 +1,23 @@
+from pathlib import Path
+
 from python.graph import generate_random_graph
 from python.sequential.bfs_seq import bfs
 from python.parallel.bfs_par import bfs_parallel
 
-from python.benchmark.utils import measure_time, save_results
+from python.benchmark.utils import measure_time, reset_results_file, save_results
 
 import os
 
-RESULTS_FILE = "data/results/python_bfs_weak.csv"
+REPO_ROOT = Path(__file__).resolve().parents[2]
+RESULTS_FILE = REPO_ROOT / "python/data/results/python_bfs_weak.csv"
 
-BASE_NODES = 10_000
-BASE_EDGES = 30_000
+BASE_NODES = 25_000
+BASE_EDGES = 75_000
 
 
 def main():
-    os.makedirs("data/results", exist_ok=True)
+    os.makedirs(REPO_ROOT / "python/data/results", exist_ok=True)
+    reset_results_file(RESULTS_FILE)
 
     for cores in [1, 2, 4, 8]:
         num_nodes = BASE_NODES * cores
