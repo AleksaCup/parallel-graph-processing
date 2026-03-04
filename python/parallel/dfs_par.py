@@ -4,9 +4,6 @@ from ..graph import Graph
 
 
 def _dfs_worker(args):
-    """
-    Sequential DFS on a subgraph that runs in a process.
-    """
     graph, start, visited_global = args
 
     stack = [start]
@@ -24,9 +21,6 @@ def _dfs_worker(args):
 
 
 def dfs_parallel(graph: Graph, start_nodes: List[int], num_workers: int | None = None) -> Set[int]:
-    """
-    Parallel DFS that runs DFS from multiple start nodes in parallel.
-    """
     if num_workers is None:
         num_workers = cpu_count()
 
