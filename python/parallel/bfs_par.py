@@ -5,9 +5,6 @@ from ..graph import Graph
 
 
 def _expand_node(args):
-    """
-    Helper function for multiprocessing.
-    """
     graph, node, visited = args
     neighbors = []
     for v in graph.neighbors(node):
@@ -17,9 +14,6 @@ def _expand_node(args):
 
 
 def bfs_parallel(graph: Graph, start: int, num_workers: int | None = None) -> Set[int]:
-    """
-    Parallel BFS using multiprocessing.
-    """
     if num_workers is None:
         num_workers = cpu_count()
 

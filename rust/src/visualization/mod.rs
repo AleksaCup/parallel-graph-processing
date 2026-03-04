@@ -61,10 +61,7 @@ fn parse_rust_bench(path: &Path) -> Result<Vec<BenchRow>, Box<dyn Error>> {
         let algorithm = row.get("algorithm").ok_or("Missing algorithm")?.to_string();
         let version = row.get("version").ok_or("Missing version")?.to_string();
         let cores = row.get("cores").ok_or("Missing cores")?.parse::<usize>()?;
-        let time = row
-            .get("avg_time")
-            .ok_or("Missing avg_time")?
-            .parse::<f64>()?;
+        let time = row.get("avg_time").ok_or("Missing avg_time")?.parse::<f64>()?;
 
         parsed.push(BenchRow {
             algorithm,
@@ -90,10 +87,7 @@ fn parse_python_bench(path: &Path, algorithm: &str) -> Result<Vec<BenchRow>, Box
 
         let version = row.get("version").ok_or("Missing version")?.to_string();
         let cores = row.get("cores").ok_or("Missing cores")?.parse::<usize>()?;
-        let time = row
-            .get("avg_time")
-            .ok_or("Missing avg_time")?
-            .parse::<f64>()?;
+        let time = row.get("avg_time").ok_or("Missing avg_time")?.parse::<f64>()?;
 
         parsed.push(BenchRow {
             algorithm: algorithm.to_string(),
